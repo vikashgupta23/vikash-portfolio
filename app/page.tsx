@@ -81,6 +81,12 @@ export default function Home() {
   const [contactEmail, setContactEmail] = useState("");
   const [contactMessage, setContactMessage] = useState("");
 
+  const [currentYear, setCurrentYear] = useState(2026);
+
+useEffect(() => {
+  setCurrentYear(new Date().getFullYear());
+}, []);
+
   // Load saved theme
   useEffect(() => {
     try {
@@ -1177,7 +1183,7 @@ export default function Home() {
  {/* Footer */}
 <footer className={`border-t ${border} px-6 py-9 text-center text-sm ${muted}`}>
   <p>
-    Copyright {new Date().getFullYear()}{" "}
+    Copyright {currentYear}{" "}
     <span className="font-bold text-cyan-500">Vikash Gupta</span>.
     All rights reserved.
   </p>
