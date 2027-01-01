@@ -33,7 +33,6 @@ export const metadata: Metadata = {
     "Vikash Gupta Projects",
     "Vikash Gupta Skills",
     "Vikash Gupta Experience",
-    "Vikash Gupta Computer Operator",
     "Official Portfolio of Vikash Gupta",
   ],
 
@@ -53,6 +52,14 @@ export const metadata: Metadata = {
     siteName: "Vikash Gupta Portfolio",
     type: "website",
     locale: "en_IN",
+    images: [
+      {
+        url: "/profile.webp",
+        width: 800,
+        height: 800,
+        alt: "Vikash Gupta",
+      },
+    ],
   },
 
   twitter: {
@@ -60,6 +67,7 @@ export const metadata: Metadata = {
     title: "Vikash Gupta | Official Portfolio",
     description:
       "Explore Vikash Gupta's portfolio, projects, skills and achievements.",
+    images: ["/profile.webp"],
   },
 
   robots: {
@@ -72,13 +80,35 @@ export const metadata: Metadata = {
   },
 };
 
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Vikash Gupta",
+  url: "https://vikash-portfolio-9k33.vercel.app",
+  image: "https://vikash-portfolio-9k33.vercel.app/profile.webp",
+  description:
+    "Official portfolio of Vikash Gupta showcasing his skills, projects, achievements and professional journey.",
+  mainEntityOfPage: {
+    "@type": "WebPage",
+    "@id": "https://vikash-portfolio-9k33.vercel.app",
+  },
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(personSchema).replace(/</g, "\\u003c"),
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }
