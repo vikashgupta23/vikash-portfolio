@@ -83,11 +83,21 @@ export const metadata: Metadata = {
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
+
   name: "Vikash Gupta",
+
   url: "https://vikash-portfolio-9k33.vercel.app",
+
   image: "https://vikash-portfolio-9k33.vercel.app/profile.webp",
+
   description:
     "Official portfolio of Vikash Gupta showcasing his skills, projects, achievements and professional journey.",
+
+  sameAs: [
+    "https://github.com/vikashgupta23",
+    "https://www.linkedin.com/in/vikash-gupta-navgurukul/",
+  ],
+
   mainEntityOfPage: {
     "@type": "WebPage",
     "@id": "https://vikash-portfolio-9k33.vercel.app",
