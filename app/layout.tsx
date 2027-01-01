@@ -14,9 +14,62 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Vikash Gupta | Portfolio",
+  metadataBase: new URL("https://vikash-portfolio-9k33.vercel.app"),
+
+  title: {
+    default: "Vikash Gupta | Official Portfolio",
+    template: "%s | Vikash Gupta",
+  },
+
   description:
-    "Official portfolio of Vikash Gupta - Projects, Skills, Experience and Achievements.",
+    "Welcome to the official portfolio of Vikash Gupta. Explore his professional journey, skills, projects, achievements, certifications and experience.",
+
+  applicationName: "Vikash Gupta Portfolio",
+
+  keywords: [
+    "Vikash Gupta",
+    "Vikash Gupta Portfolio",
+    "Vikash Gupta NavGurukul",
+    "Vikash Gupta Projects",
+    "Vikash Gupta Skills",
+    "Vikash Gupta Experience",
+    "Vikash Gupta Computer Operator",
+    "Official Portfolio of Vikash Gupta",
+  ],
+
+  authors: [{ name: "Vikash Gupta" }],
+  creator: "Vikash Gupta",
+  publisher: "Vikash Gupta",
+
+  alternates: {
+    canonical: "/",
+  },
+
+  openGraph: {
+    title: "Vikash Gupta | Official Portfolio",
+    description:
+      "Explore Vikash Gupta's skills, projects, professional journey, achievements and certifications.",
+    url: "https://vikash-portfolio-9k33.vercel.app",
+    siteName: "Vikash Gupta Portfolio",
+    type: "website",
+    locale: "en_IN",
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Vikash Gupta | Official Portfolio",
+    description:
+      "Explore Vikash Gupta's portfolio, projects, skills and achievements.",
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
